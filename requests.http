@@ -1,0 +1,35 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Login (Usuario: admin / Contraseña: admin123)
+# @name login
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Capturar token automaticamente
+@token = {{login.response.body.access_token}}
+
+### 2. Obtener informacion del usuario autenticado
+GET {{baseUrl}}/credenciales
+Authorization: Bearer {{token}}
+
+### 3. Multiplicar matrices compatibles (2x3 * 3x2)
+POST {{baseUrl}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matriz_a": [
+    [1, 2, 3],
+    [4, 5, 6]
+  ],
+  "matriz_b": [
+    [7, 8],
+    [9, 10],
+    [11, 12]
+  ]
+}
